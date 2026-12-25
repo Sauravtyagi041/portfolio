@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Saurav Tyagi portfolio</title>
-<meta name="claude:search" content="Personal portfolio site of Saurav Tyagi, a B.Tech computer science (data science) student. Shows projects with live demos, coding practice numbers, skills, experience, certificates and contact links. Dark wine-coloured page with a portrait that assembles from dots, a landfill risk simulator with a draggable house, a live k-means demo, a pathfinding game, skill balls to throw, a 200-day practice wall and a quick summary for recruiters.">
+<meta name="claude:search" content="Personal portfolio site of Saurav Tyagi, a B.Tech computer science (data science) student. Shows projects with live demos, coding practice numbers, skills, experience, certificates and contact links. Dark wine-coloured page with a portrait that assembles from dots, a 3D cartoon of him working at a desk that visitors can spin, float or make dance, a landfill risk simulator with a draggable house, a live k-means demo, a pathfinding game, skill balls to throw, a 200-day practice wall and a quick summary for recruiters.">
 <meta name="description" content="Saurav Tyagi, B.Tech CSE (Data Science) student at ABES Engineering College. Projects, skills and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@ header a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 header nav{display:flex;gap:clamp(14px,3vw,32px);font-size:16px}
 header .me{font:500 21px Newsreader,serif;gap:8px}.me svg{width:44px;height:44px;margin-left:-6px}
 header nav{align-items:center}#menu{min-height:44px;padding:0 16px}
-@media(max-width:760px){header nav a{display:none}}
+@media(max-width:980px){header nav .wide{display:none}}@media(max-width:860px){header nav a{display:none}}
 dialog{border:1px solid #7a4150;border-radius:18px;background:var(--panel);color:var(--ink);width:min(600px,calc(100vw - 32px));max-height:86vh;padding:clamp(20px,4vw,32px);box-shadow:0 30px 90px #000a}
 dialog::backdrop{background:#12050acc}dialog h2{font-size:32px;margin-bottom:16px}dialog[open]{animation:pop .22s ease-out}@keyframes pop{from{transform:translateY(16px) scale(.98)}}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -40,9 +40,10 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 @supports(animation-timeline:scroll()){header::after{animation:bar linear;animation-timeline:scroll()}}@keyframes bar{to{transform:scaleX(1)}}
 </style>
 <header><div class="in"><a class="me" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#fbeee8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M103 24H40a18 18 0 0 0 0 36h5a18 18 0 0 1 0 36H20"/><path d="M85 27v41"/></g><circle cx="85" cy="93" r="9.5" fill="#ff9e80"/></svg>Saurav Tyagi</a>
-<nav aria-label="Main"><a href="#projects">Projects</a><a class="opt" href="#lab">Play</a><a href="#skills">Skills</a><a class="opt" href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><button class="btn" id="menu" type="button" aria-haspopup="dialog">Menu</button></nav></div></header>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#work">What I do</a><a class="opt" href="#lab">Play</a><a href="#skills">Skills</a><a class="wide" href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><button class="btn" id="menu" type="button" aria-haspopup="dialog">Menu</button></nav></div></header>
 <dialog id="pal" aria-label="Quick menu"><div class="top"><h2>Where to?</h2><button class="btn" data-shut type="button">Close</button></div><input id="find" type="text" placeholder="Search this site" aria-label="Search this site" autocomplete="off"><div id="acts"></div></dialog>
 <dialog id="brief" aria-label="30-second summary"><div class="top"><h2>Saurav in 30 seconds</h2><button class="btn" data-shut type="button">Close</button></div><dl>
+<dt>Looking for</dt><dd>Software development roles and internships</dd>
 <dt>Studying</dt><dd>B.Tech CSE (Data Science), ABES Engineering College, 2024 to 2028</dd>
 <dt>Codes in</dt><dd>Python, C++, JavaScript, TypeScript, React</dd>
 <dt>Built</dt><dd>LandRisk, a landfill exposure map, and CodeMentor AI, a coding-practice platform</dd>
@@ -66,7 +67,7 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 <section class="hero"><div class="stage">
 <h1 aria-label="Saurav Tyagi"><span aria-hidden="true"><i style="--n:0">S</i><i style="--n:1">a</i><i style="--n:2">u</i><i style="--n:3">r</i><i style="--n:4">a</i><i style="--n:5">v</i></span> <span aria-hidden="true"><i style="--n:6">T</i><i style="--n:7">y</i><i style="--n:8">a</i><i style="--n:9">g</i><i style="--n:10">i</i></span></h1>
 <img src="saurav.webp" width="1000" height="970" alt="Portrait of Saurav Tyagi in a dark maroon shirt"><canvas id="face" aria-hidden="true"></canvas>
-<div class="say"><p>I’m a computer science and data science student at ABES Engineering College, Ghaziabad. I build web apps that put data and AI to practical use.</p>
+<div class="say"><p>I’m a computer science and data science student at ABES Engineering College, Ghaziabad. I build web apps that put data and AI to practical use, and I’m looking for software development roles.</p>
 <div><a class="btn on" href="#projects">See my projects</a><button class="btn" id="fast" type="button">30-second summary</button><button class="btn" id="data" type="button">Turn me into data</button></div></div>
 </div></section>
 <style>
@@ -76,7 +77,29 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 @media(max-width:760px){.nums ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="nums" aria-label="Key numbers"><ul class="in">
-<li><b data-n="251">251</b>LeetCode problems solved</li><li><b data-n="410" data-s="+">410+</b>CodeChef problems solved</li><li><b data-n="1681">1,681</b>CodeChef rating</li><li><b>Rank 56</b>NEC 2025 Advanced Track, E-Cell IIT Bombay</li></ul></section>
+<li><b data-n="251">251</b>LeetCode problems solved</li><li><b data-n="410" data-s="+">410+</b>CodeChef problems solved</li><li><b data-n="1681">1,681</b>CodeChef rating</li><li><b>Rank 56</b>All India, NEC 2025 Advanced Track by E-Cell, IIT Bombay, with the E-Cell ABESEC team</li></ul></section>
+<style>
+#work{background:radial-gradient(ellipse 60% 70% at 36% 52%,#6b2140,#3a1230 55%,#210c14);overflow:hidden;padding-block:clamp(36px,5vw,64px)}
+.desk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.stage3{position:relative;height:clamp(430px,56vw,680px)}.stage3 canvas{display:block;touch-action:pan-y;cursor:grab}
+.bub{position:absolute;left:50%;top:2%;translate:-50% 0;background:var(--ink);color:#2a0d13;font-weight:600;padding:12px 18px;border-radius:18px 18px 18px 4px;opacity:0;transform:translateY(8px) scale(.94);transition:.25s;pointer-events:none;width:max-content;max-width:90%}.bub.on{opacity:1;transform:none}
+.wait3{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);z-index:-1}
+.do button.pick{width:100%;text-align:left;background:none;border:0;border-top:1px solid #7a4150;color:var(--soft);font:500 clamp(25px,2.6vw,32px)/1.15 Newsreader,serif;padding:18px 0;cursor:pointer}
+.do button.pick:hover,.do button[aria-expanded=true]{color:var(--ink)}.do button[aria-expanded=true]{padding-bottom:10px}
+.do .bit{display:none;padding-bottom:20px}.do button[aria-expanded=true]+.bit{display:block}
+.do ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.do li{border:1px solid #96566a;border-radius:99px;padding:3px 13px;font-size:15px}
+.fun{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid #7a4150}.fun [aria-pressed=true]{background:var(--ink);color:#2a0d13}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.stage3{height:min(112vw,560px)}}
+#blob{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#ffb79f;mix-blend-mode:difference;pointer-events:none;z-index:9;opacity:0;transition:opacity .3s,width .2s,height .2s;margin:-17px}#blob.big{width:64px;height:64px;margin:-32px}
+</style>
+<section class="band" id="work"><div class="in desk">
+<div class="stage3" id="stage3" role="img" aria-label="3D cartoon of Saurav typing at a desk with a monitor, a mug and a rubber duck"><p class="wait3" id="wait3">Setting up the desk…</p><div class="bub" id="bub" aria-live="polite"></div></div>
+<div class="do"><h2>What I do</h2>
+<button class="pick" type="button" aria-expanded="true">Build for the web</button><div class="bit"><p>I turn ideas into apps people can open and use, from the interface to the live demo.</p><ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>HTML and CSS</li></ul></div>
+<button class="pick" type="button" aria-expanded="false">Work with data and AI</button><div class="bit"><p>I use weather and air-quality data, AI models and cloud APIs to make apps more useful.</p><ul><li>Python</li><li>Data analysis</li><li>Generative AI</li><li>Cloud Vision</li><li>Speech API</li></ul></div>
+<button class="pick" type="button" aria-expanded="false">Solve problems</button><div class="bit"><p>I practise data structures and algorithms on LeetCode and CodeChef.</p><ul><li>C++</li><li>C</li><li>Algorithms</li><li>OOP</li></ul></div>
+<div class="fun"><button class="btn on" id="g0" type="button" aria-pressed="false">Zero gravity</button><button class="btn" id="dj" type="button" aria-pressed="false">Dance break</button><button class="btn" id="hi" type="button">Say hi</button></div>
+<p class="soft" style="margin-top:16px">Drag to spin the scene. Tap me, or the duck.</p></div></div></section>
 <style>
 .p{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
 .p h3{font-size:clamp(28px,3.4vw,40px);margin:4px 0 14px}.p .btn{margin:22px 8px 0 0}
@@ -96,7 +119,7 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 <a class="btn on" href="https://landfill-risk-monitor.vercel.app/">Live demo</a><a class="btn" href="https://github.com/Sauravtyagi041/Landfill-risk-monitor">Code</a><a class="btn" href="#lab" id="tryit">Try the score</a></div></article>
 <article class="p"><a href="https://codementor-practice-studio.sauravtyagi041.chatgpt.site"><img src="codementor.jpg" width="1280" height="800" alt="CodeMentor AI sign-in screen with a short C++ code sample"></a>
 <div><span class="soft">September 2026</span><h3>CodeMentor AI</h3><p>A coding-practice platform where learners write code, run it against their own tests and ask an AI mentor when they get stuck.</p>
-<dl><dt>Features</dt><dd>23 connected languages, step-by-step AI hints, custom tests, progress tracking</dd><dt>Accounts</dt><dd>Google sign-in, with bcrypt-hashed passwords for email accounts</dd><dt>Built with</dt><dd>TypeScript, Cloudflare Workers AI, D1 database, Judge0</dd></dl>
+<dl><dt>Features</dt><dd>23 connected languages, step-by-step AI hints, custom tests, GitHub sync, streaks and progress tracking</dd><dt>Accounts</dt><dd>Google sign-in, with bcrypt-hashed passwords for email accounts</dd><dt>Built with</dt><dd>TypeScript, Cloudflare Workers AI, D1 database, Judge0</dd></dl>
 <a class="btn on" href="https://codementor-practice-studio.sauravtyagi041.chatgpt.site">Live demo</a><a class="btn" href="https://github.com/Sauravtyagi041/codementor-ai">Code</a></div></article>
 <article class="p"><ul class="crop"><li>Crop-disease checks</li><li>Forecasts</li><li>Market prices and schemes</li><li>Voice and multiple languages</li><li>Works offline</li></ul>
 <div><span class="soft">August to December 2025, college mini project</span><h3>Farmer Query and Advisory System</h3><p>A multilingual advisory app that brings a farmer’s everyday questions into one place, with AI chat, location-aware help and an accessible design.</p>
@@ -172,8 +195,8 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 <section class="band" id="experience"><div class="in two">
 <div><h2>Experience</h2><ul>
 <li><h3>Generative AI Virtual Intern</h3><p>IBMCEP and FutureSkills Prime, 24 June to 27 August 2026</p><a href="https://courses.ibmmooc.skillsnetwork.site/certificates/8f9a380693bc48b480d10d51ad7f998b">View certificate</a></li>
-<li><h3>Event Member, E-Cell ABESEC</h3><p>2025. Helped plan and run entrepreneurship events, from logistics to on-ground work.</p></li>
-<li><h3>Outreach Intern, Salaah</h3><p>2025. Connected students with alumni mentors.</p></li></ul></div>
+<li><h3>E-Cell ABESEC</h3><p>From August 2025. Helped plan and run TES 4.0, Squid Game: The E-Cell Edition and Eureka, and competed in the National Entrepreneurship Challenge with the team that finished AIR 56.</p></li>
+<li><h3>Outreach Intern, Salaah</h3><p>From November 2025. Reached out to college alumni, kept up the conversations and connected them with students as mentors.</p></li></ul></div>
 <div><h2>Education</h2><ul>
 <li><h3>B.Tech, Computer Science and Engineering (Data Science)</h3><p>ABES Engineering College, Ghaziabad (AKTU), 2024 to 2028<br>CGPA 7.02 up to the 4th semester</p></li>
 <li><h3>K.L. International School, Meerut</h3><p>Class 12, CBSE 2024: 83.4%<br>Class 10, CBSE 2022: 95.8%</p></li></ul></div>
@@ -193,7 +216,7 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 #contact a:hover{color:#6b1c2b}#contact .btn{color:#2a0d13;border-color:#2a0d13;margin:0 8px 10px 0}#contact .btn.on{background:#2a0d13;color:var(--ink)}
 #contact :focus-visible{outline-color:#2a0d13}
 </style>
-<footer class="band" id="contact"><div class="in"><svg class="sig" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#210c14" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M103 24H40a18 18 0 0 0 0 36h5a18 18 0 0 1 0 36H20"/><path d="M85 27v41"/></g><circle cx="85" cy="93" r="9.5" fill="#8f3b42"/></svg><h2>Let’s talk</h2><p>For internships, placements or a question about my projects, email is the best way to reach me.</p>
+<footer class="band" id="contact"><div class="in"><svg class="sig" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#210c14" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M103 24H40a18 18 0 0 0 0 36h5a18 18 0 0 1 0 36H20"/><path d="M85 27v41"/></g><circle cx="85" cy="93" r="9.5" fill="#8f3b42"/></svg><h2>Let’s talk</h2><p>I’m looking for software development opportunities. For roles, internships or a question about my projects, email is the best way to reach me.</p>
 <p class="mail"><a href="mailto:sauravtyagi041@gmail.com">sauravtyagi041@gmail.com</a></p>
 <button class="btn on" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/tyagisaurav/">LinkedIn</a><a class="btn" href="https://github.com/Sauravtyagi041">GitHub</a></div></footer>
 <script>{
@@ -275,7 +298,7 @@ $('fast').addEventListener('click',()=>brief.showModal());
 const put=async(b,t,old)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked, select the text instead'}setTimeout(()=>b.textContent=old,2000)};
 $('cpb').addEventListener('click',()=>{const d=[...brief.querySelectorAll('dt')].map(t=>t.textContent+': '+t.nextElementSibling.textContent);put($('cpb'),['Saurav Tyagi',...d].join('\n'),'Copy summary')});
 const go=h=>()=>{document.querySelector(h).scrollIntoView()};
-const A=[['Projects',go('#projects')],['Play: LandRisk score',()=>{tab(2);go('#lab')()}],['Play: clustering',()=>{tab(0);go('#lab')()}],['Play: pathfinding',()=>{tab(1);go('#lab')()}],['Skills',go('#skills')],['200 days of LeetCode',go('#practice')],['Experience and education',go('#experience')],['Certificates and hackathons',go('#certificates')],['Contact and email',go('#contact')],['30-second summary',()=>brief.showModal()]];
+const A=[['What I do, in 3D',go('#work')],['Projects',go('#projects')],['Play: LandRisk score',()=>{tab(2);go('#lab')()}],['Play: clustering',()=>{tab(0);go('#lab')()}],['Play: pathfinding',()=>{tab(1);go('#lab')()}],['Skills',go('#skills')],['200 days of LeetCode',go('#practice')],['Experience and education',go('#experience')],['Certificates and hackathons',go('#certificates')],['Contact and email',go('#contact')],['30-second summary',()=>brief.showModal()]];
 let hit=A,sel=0;const list=()=>{const q=$('find').value.trim().toLowerCase();hit=A.filter(a=>a[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,hit.length-1));$('acts').innerHTML=hit.map((a,i)=>`<button type="button" data-i="${i}" class="${i===sel?'sel':''}">${a[0]}</button>`).join('')||'<p class="soft">Nothing here by that name. Try “skills”.</p>'};
 const run=i=>{if(!hit[i])return;const f=hit[i][1];pal.close();f()};
 const open=()=>{if(brief.open)brief.close();$('find').value='';sel=0;list();if(!pal.open)pal.showModal();$('find').focus()};
@@ -331,4 +354,18 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);brush=nu
 $('bfs').addEventListener('click',()=>start(false));$('ast').addEventListener('click',()=>start(true));
 $('maze').addEventListener('click',()=>{maze();told.textContent='New maze ready.';show()});$('wipe').addEventListener('click',()=>{clear();wall=[];told.textContent='Draw your own walls.';show()});
 addEventListener('resize',size)}
+}</script><script>{
+/* 3D desk: libraries load only when the section is close */
+const $=i=>document.getElementById(i),host=$('stage3'),bub=$('bub'),picks=[...document.querySelectorAll('.pick')];let desk=null,cur=0,tm=0;
+const add=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+const say=t=>{bub.textContent=t;bub.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>bub.classList.remove('on'),2600)};
+const io=new IntersectionObserver(async e=>{if(!e.at(-1).isIntersecting)return;io.disconnect();try{await add('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js');await add('scene.js');desk=startDesk(host,{say});desk.mode(cur);$('wait3').remove()}catch(x){$('wait3').textContent='The 3D desk needs WebGL, which this browser has turned off.'}},{rootMargin:'700px'});io.observe(host);
+const lit=()=>{$('g0').setAttribute('aria-pressed',false);$('dj').setAttribute('aria-pressed',false)};
+picks.forEach((b,i)=>b.addEventListener('click',()=>{cur=i;picks.forEach(p=>p.setAttribute('aria-expanded',p===b));$('dj').setAttribute('aria-pressed',false);desk&&desk.mode(i)}));
+$('g0').addEventListener('click',()=>{if(!desk)return;const v=desk.zero();lit();$('g0').setAttribute('aria-pressed',v);say(v?'Who turned off the gravity?':'Back to work.')});
+$('dj').addEventListener('click',()=>{if(!desk)return;const v=desk.dance();lit();$('dj').setAttribute('aria-pressed',v);say(v?'All tests passed!':'Okay, back to work.')});
+$('hi').addEventListener('click',()=>desk&&desk.wave());
+/* Cursor blob, mouse only */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const b=document.createElement('div');b.id='blob';document.body.append(b);let x=0,y=0,a=0,c=0,raf=0;const f=()=>{a+=(x-a)*.2;c+=(y-c)*.2;b.style.transform=`translate(${a}px,${c}px)`;raf=Math.abs(x-a)+Math.abs(y-c)>.2?requestAnimationFrame(f):0};
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;b.style.opacity=1;b.classList.toggle('big',!!e.target.closest?.('a,button'));if(!raf)raf=requestAnimationFrame(f)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>b.style.opacity=0)}
 }</script></body></html>
