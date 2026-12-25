@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Saurav Tyagi portfolio</title>
-<meta name="claude:search" content="Personal portfolio site of Saurav Tyagi, a B.Tech computer science (data science) student. Shows projects with live demos, coding practice numbers, skills, experience, certificates and contact links. Dark wine-coloured page with a portrait that assembles from dots, a live k-means demo, a pathfinding game, skill balls to throw, a 200-day practice wall and a quick summary for recruiters.">
+<meta name="claude:search" content="Personal portfolio site of Saurav Tyagi, a B.Tech computer science (data science) student. Shows projects with live demos, coding practice numbers, skills, experience, certificates and contact links. Dark wine-coloured page with a portrait that assembles from dots, a landfill risk simulator with a draggable house, a live k-means demo, a pathfinding game, skill balls to throw, a 200-day practice wall and a quick summary for recruiters.">
 <meta name="description" content="Saurav Tyagi, B.Tech CSE (Data Science) student at ABES Engineering College. Projects, skills and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -91,12 +91,12 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 </style>
 <section class="band" id="projects"><div class="in"><h2>Projects</h2>
 <article class="p"><a href="https://landfill-risk-monitor.vercel.app/"><img src="landrisk.jpg" width="1280" height="800" alt="LandRisk map of Delhi NCR with landfill markers, a wind overlay and an exposure risk score panel"></a>
-<div><span class="soft">October 2026</span><h3>LandRisk</h3><p>How exposed are you to the landfill near you? LandRisk maps landfill sites in India and estimates a risk score for any location you search or click.</p>
-<dl><dt>Score</dt><dd>Distance to the site, wind direction and modelled air quality</dd><dt>Data</dt><dd>Open-Meteo model feed; scores are estimates</dd><dt>Built with</dt><dd>React, JavaScript, AWS SAM backend</dd></dl>
-<a class="btn on" href="https://landfill-risk-monitor.vercel.app/">Live demo</a><a class="btn" href="https://github.com/Sauravtyagi041/Landfill-risk-monitor">Code</a></div></article>
+<div><span class="soft">October 2026</span><h3>LandRisk</h3><p>How exposed are you to the landfill near you? LandRisk maps 10 landfill sites across seven Indian cities and estimates a 0 to 100 risk score for any location you search or click.</p>
+<dl><dt>Score</dt><dd>Distance to the site, wind direction and modelled air quality</dd><dt>Data</dt><dd>Open-Meteo weather and air-quality models, refreshed every 15 minutes; scores are estimates</dd><dt>Built with</dt><dd>React, Vite, Leaflet, plus a Python and AWS SAM backend template</dd></dl>
+<a class="btn on" href="https://landfill-risk-monitor.vercel.app/">Live demo</a><a class="btn" href="https://github.com/Sauravtyagi041/Landfill-risk-monitor">Code</a><a class="btn" href="#lab" id="tryit">Try the score</a></div></article>
 <article class="p"><a href="https://codementor-practice-studio.sauravtyagi041.chatgpt.site"><img src="codementor.jpg" width="1280" height="800" alt="CodeMentor AI sign-in screen with a short C++ code sample"></a>
 <div><span class="soft">September 2026</span><h3>CodeMentor AI</h3><p>A coding-practice platform where learners write code, run it against their own tests and ask an AI mentor when they get stuck.</p>
-<dl><dt>Features</dt><dd>Multi-language Code Studio, AI mentor, exercises, custom tests</dd><dt>Built with</dt><dd>TypeScript</dd></dl>
+<dl><dt>Features</dt><dd>23 connected languages, step-by-step AI hints, custom tests, progress tracking</dd><dt>Accounts</dt><dd>Google sign-in, with bcrypt-hashed passwords for email accounts</dd><dt>Built with</dt><dd>TypeScript, Cloudflare Workers AI, D1 database, Judge0</dd></dl>
 <a class="btn on" href="https://codementor-practice-studio.sauravtyagi041.chatgpt.site">Live demo</a><a class="btn" href="https://github.com/Sauravtyagi041/codementor-ai">Code</a></div></article>
 <article class="p"><ul class="crop"><li>Crop-disease checks</li><li>Forecasts</li><li>Market prices and schemes</li><li>Voice and multiple languages</li><li>Works offline</li></ul>
 <div><span class="soft">August to December 2025, college mini project</span><h3>Farmer Query and Advisory System</h3><p>A multilingual advisory app that brings a farmer’s everyday questions into one place, with AI chat, location-aware help and an accessible design.</p>
@@ -110,8 +110,17 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:1
 @media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}.tabs [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#160a18}.lab[hidden]{display:none}#grid{touch-action:none}#told{margin-top:18px;font:400 24px/1.3 Newsreader,serif;color:var(--hot);min-height:2.6em}</style>
-<section class="band" id="lab"><div class="in tabs" role="tablist" aria-label="Demos"><button class="btn" id="t1" role="tab" aria-selected="true" aria-controls="p1" type="button">Clustering</button><button class="btn" id="t2" role="tab" aria-selected="false" aria-controls="p2" type="button">Pathfinding</button></div>
-<div class="in lab" id="p1" role="tabpanel" aria-labelledby="t1"><div><h2>Drop some data, watch it cluster</h2>
+<section class="band" id="lab"><div class="in tabs" role="tablist" aria-label="Demos"><button class="btn" id="t3" role="tab" aria-selected="true" aria-controls="p3" type="button">LandRisk score</button><button class="btn" id="t1" role="tab" aria-selected="false" aria-controls="p1" type="button">Clustering</button><button class="btn" id="t2" role="tab" aria-selected="false" aria-controls="p2" type="button">Pathfinding</button></div>
+<style>#sim{touch-action:none;cursor:grab}.sl{display:grid;gap:4px;margin-top:18px}.sl span{display:flex;justify-content:space-between;font-weight:600}.sl input{width:100%;height:32px;accent-color:var(--hot)}
+.big{display:flex;align-items:baseline;gap:16px;margin-top:20px}.big b{font:500 74px/1 Newsreader,serif}.big span{font:500 27px/1 Newsreader,serif}</style>
+<div class="in lab" id="p3" role="tabpanel" aria-labelledby="t3"><div><h2>How risky is this spot?</h2>
+<p>This runs the scoring formula from my LandRisk project. Drag the house, turn the wind and watch the score change.</p>
+<label class="sl"><span>Air quality index <output id="aqo">120</output></span><input id="aq" type="range" min="20" max="400" value="120"></label>
+<label class="sl"><span>Wind from <output id="wdo">W</output></span><input id="wd" type="range" min="0" max="355" step="5" value="270"></label>
+<div class="big"><b id="sc">0</b><span id="sl"></span></div><p id="why" aria-live="polite"></p>
+<p class="soft" style="margin-top:14px">Score = AQI ÷ distance × wind factor, scaled to 100. An estimate, not a measurement.</p></div>
+<canvas id="sim" tabindex="0" role="img" aria-label="Landfill with a wind cone and a house you can drag or move with the arrow keys"></canvas></div>
+<div class="in lab" id="p1" role="tabpanel" aria-labelledby="t1" hidden><div><h2>Drop some data, watch it cluster</h2>
 <p>This is k-means, running live in your browser. Every point joins its nearest centre, every centre moves to the middle of its points, and it repeats until nothing changes. Click the canvas to add points.</p>
 <div class="row"><button class="btn" id="less" type="button" aria-label="Fewer clusters">−</button><output id="kn">4 clusters</output><button class="btn" id="more" type="button" aria-label="More clusters">+</button></div>
 <div class="row"><button class="btn on" id="again" type="button">Run again</button><button class="btn" id="fresh" type="button">New data</button></div>
@@ -266,7 +275,7 @@ $('fast').addEventListener('click',()=>brief.showModal());
 const put=async(b,t,old)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked, select the text instead'}setTimeout(()=>b.textContent=old,2000)};
 $('cpb').addEventListener('click',()=>{const d=[...brief.querySelectorAll('dt')].map(t=>t.textContent+': '+t.nextElementSibling.textContent);put($('cpb'),['Saurav Tyagi',...d].join('\n'),'Copy summary')});
 const go=h=>()=>{document.querySelector(h).scrollIntoView()};
-const A=[['Projects',go('#projects')],['Play: clustering',()=>{tab(0);go('#lab')()}],['Play: pathfinding',()=>{tab(1);go('#lab')()}],['Skills',go('#skills')],['200 days of LeetCode',go('#practice')],['Experience and education',go('#experience')],['Certificates and hackathons',go('#certificates')],['Contact and email',go('#contact')],['30-second summary',()=>brief.showModal()]];
+const A=[['Projects',go('#projects')],['Play: LandRisk score',()=>{tab(2);go('#lab')()}],['Play: clustering',()=>{tab(0);go('#lab')()}],['Play: pathfinding',()=>{tab(1);go('#lab')()}],['Skills',go('#skills')],['200 days of LeetCode',go('#practice')],['Experience and education',go('#experience')],['Certificates and hackathons',go('#certificates')],['Contact and email',go('#contact')],['30-second summary',()=>brief.showModal()]];
 let hit=A,sel=0;const list=()=>{const q=$('find').value.trim().toLowerCase();hit=A.filter(a=>a[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,hit.length-1));$('acts').innerHTML=hit.map((a,i)=>`<button type="button" data-i="${i}" class="${i===sel?'sel':''}">${a[0]}</button>`).join('')||'<p class="soft">Nothing here by that name. Try “skills”.</p>'};
 const run=i=>{if(!hit[i])return;const f=hit[i][1];pal.close();f()};
 const open=()=>{if(brief.open)brief.close();$('find').value='';sel=0;list();if(!pal.open)pal.showModal();$('find').focus()};
@@ -274,8 +283,30 @@ $('menu').addEventListener('click',open);$('find').addEventListener('input',()=>
 $('find').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hit.length)%(hit.length||1);list()}if(e.key==='Enter'){e.preventDefault();run(sel)}});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
 /* Tabs */
-const tab=n=>{[1,2].forEach(i=>{$('p'+i).hidden=i!==n+1;$('t'+i).setAttribute('aria-selected',i===n+1)});dispatchEvent(new Event('resize'))};
-$('t1').addEventListener('click',()=>tab(0));$('t2').addEventListener('click',()=>tab(1));
+const tab=n=>{[1,2,3].forEach(i=>{$('p'+i).hidden=i!==n+1;$('t'+i).setAttribute('aria-selected',i===n+1)});dispatchEvent(new Event('resize'))};
+$('t1').addEventListener('click',()=>tab(0));$('t2').addEventListener('click',()=>tab(1));$('t3').addEventListener('click',()=>tab(2));$('tryit').addEventListener('click',()=>tab(2));
+/* LandRisk score, same formula as riskCalculator.js in the LandRisk repo */
+{const cv=$('sim'),dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],tone={Low:'#7fd6a8',Medium:'#ffe0a3',High:'#ff9e80',Severe:'#ff5f7d'};
+let hx=2.9,hy=.6,W=0,H=0,px=1,g,drag=false,raf=0,ph=0,on=false;
+const puffs=Array.from({length:70},()=>({r:Math.random(),a:Math.random()-.5,s:.5+Math.random()}));
+const calc=()=>{const aqi=+$('aq').value,wind=+$('wd').value,d=Math.hypot(hx,hy),brg=(Math.atan2(hx,hy)*180/Math.PI+360)%360,head=(wind+180)%360;let f=Math.abs(head-brg);if(f>180)f=360-f;const to=f<=45,sc=Math.round(Math.min(100,aqi/Math.max(d,.3)*(to?1.5:1)/110*100)*10)/10;return{aqi,wind,d,head,to,sc,lb:sc>=75?'Severe':sc>=50?'High':sc>=25?'Medium':'Low'}};
+const text=()=>{const o=calc();$('aqo').textContent=o.aqi;$('wdo').textContent=dirs[Math.floor((o.wind+11.25)/22.5)%16];$('sc').textContent=o.sc.toFixed(1);$('sl').textContent=o.lb+' risk';$('sc').style.color=$('sl').style.color=tone[o.lb];$('why').textContent=`${o.d.toFixed(1)} km away. ${o.to?'The wind is blowing towards you, so the score goes up 1.5×.':'The wind is blowing away from you.'}`};
+const paint=()=>{raf=0;if(!W)return;const o=calc(),cx=W/2,cy=H/2,h=(o.head-90)*Math.PI/180;g.clearRect(0,0,W,H);
+g.fillStyle=tone[o.lb]+'2b';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,W+H,h-Math.PI/4,h+Math.PI/4);g.fill();
+g.font='500 13px Figtree,sans-serif';g.lineWidth=1;for(const k of[1,2,4]){g.strokeStyle='#6d4a73';g.setLineDash([4,6]);g.beginPath();g.arc(cx,cy,k*px,0,7);g.stroke();g.fillStyle='#c9aecd';g.fillText(k+' km',cx+5,cy-k*px-6)}g.setLineDash([]);
+for(const p of puffs){const q=(p.r+ph*p.s)%1,a=h+p.a*1.35,R=q*5.4*px;g.globalAlpha=(1-q)*.6;g.fillStyle=tone[o.lb];g.beginPath();g.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,2+q*6,0,7);g.fill()}g.globalAlpha=1;
+g.fillStyle='#8a5a3c';g.beginPath();g.moveTo(cx-40,cy+18);g.quadraticCurveTo(cx-22,cy-24,cx-4,cy-22);g.quadraticCurveTo(cx+10,cy-32,cx+22,cy-8);g.quadraticCurveTo(cx+36,cy,cx+42,cy+18);g.fill();g.fillStyle='#b47a50';g.beginPath();g.moveTo(cx-4,cy-22);g.quadraticCurveTo(cx+10,cy-32,cx+22,cy-8);g.quadraticCurveTo(cx+8,cy-4,cx+2,cy+18);g.fill();g.fillStyle='#fbeee8';g.textAlign='center';g.fillText('Landfill',cx,cy+36);
+const x=cx+hx*px,y=cy-hy*px;g.strokeStyle='#fbeee8';g.globalAlpha=.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();g.globalAlpha=1;
+g.fillStyle=tone[o.lb];g.beginPath();g.arc(x,y,29,0,7);g.fill();g.fillStyle='#2a0d13';g.beginPath();g.moveTo(x-16,y);g.lineTo(x,y-15);g.lineTo(x+16,y);g.lineTo(x+11,y);g.lineTo(x+11,y+13);g.lineTo(x-11,y+13);g.lineTo(x-11,y);g.fill();g.fillStyle=tone[o.lb];g.fillRect(x-3.5,y+3,7,10);g.textAlign='left';
+if(on&&!calm){ph+=.0028;raf=requestAnimationFrame(paint)}};
+const kick=()=>{text();if(!raf)raf=requestAnimationFrame(paint)};
+const keep=()=>{const mx=(W/2-32)/px,my=(H/2-32)/px;hx=Math.max(-mx,Math.min(mx,hx));hy=Math.max(-my,Math.min(my,hy))};
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);px=Math.min(W,H)/2/4.5;keep();kick()};
+const move=e=>{const b=cv.getBoundingClientRect();hx=(e.clientX-b.left-W/2)/px;hy=-(e.clientY-b.top-H/2)/px;keep();kick()};
+cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);move(e)});cv.addEventListener('pointermove',e=>drag&&move(e));for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=false);
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!k)return;e.preventDefault();hx+=k[0];hy+=k[1];keep();kick()});
+$('aq').addEventListener('input',kick);$('wd').addEventListener('input',kick);addEventListener('resize',size);size();
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on)kick()}).observe(cv)}
 /* Pathfinding */
 {const cv=$('grid'),told=$('told');let C=0,R=0,S=0,G=0,wall=[],when=[],path=[],t0=0,raf=0,cell=1,ox=0,oy=0,g,W=0,H=0,brush=null,last=null;
 const nb=i=>{const x=i%C,y=i/C|0,o=[];if(x<C-1)o.push(i+1);if(y<R-1)o.push(i+C);if(x)o.push(i-1);if(y)o.push(i-C);return o};
